@@ -1,50 +1,37 @@
 class Solution {
-    
     public boolean checkInclusion(String s1, String s2) {
 
-       int left = 0;
+        int[] need = new int[128];
+        for(int i = 0; i<s1.length(); i++ ){
+            need[s1.charAt(i)]++;
+        }
+        int left = 0, bestStart = 0, missing = s1.length();
+        int bestLen = Integer.MAX_VALUE;
 
-       int missing = s1.length();
+        for(int right = 0; right < s2.length(); right++){
+           
+           if(need[s2.charAt(right)] > 0){
+            missing--;
+           }
+           need[s2.charAt(right)]--;
 
-       int need[] = new int[128];
-
-       for(int i = 0;i<s1.length();i++){
-        char ch = s1.charAt(i);
-        need[ch]++;
-       }
-
-       //System.out.println(Arrays.toString(need));
-
-       for(int right = 0;right<s2.length();right++){
-            
-            char ch = s2.charAt(right);
-            if(need[ch] > 0) missing--;
-            need[ch]--;
-
-           // System.out.println(Arrays.toString(need));
-
-            
-
-            while(left < s2.length() && missing ==0){
-                //System.out.println(" windowSize "+ windowSize + left + right);
-                int windowSize = right - left +1;
-                if(windowSize == s1.length())
+           while(left < s2.length() && missing == 0){
+            if(right - left + 1 == s1.length()){
                 return true;
-               // else{
-                    char leftChar = s2.charAt(left);
-                    need[leftChar]++;
-                    if(need[leftChar] > 0) {
-                       
-                        missing++;
-                    }
-                    left++;
-                //}
             }
+            
+            need[s2.charAt(left)]++;
+            if(need[s2.charAt(left)] > 0){
+                missing++;
+            }
+            left++;
+
+           }
 
 
-       }
+        }
 
-       return false;
+        return false;
         
     }
 }
